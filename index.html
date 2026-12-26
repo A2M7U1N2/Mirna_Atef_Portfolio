@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Scenography</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --surface: #151518;
+      --surface-2: #1c1c21;
+      --text: #f5f2ea;
+      --muted: #a5a19a;
+      --accent: #c8a96a;
+      --line: rgba(255,255,255,.12);
+      --radius: 18px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Cairo", sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { display: block; max-width: 100%; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 5vw;
+      background: rgba(13,13,15,.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand strong {
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      letter-spacing: .3px;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .site-nav a:hover { color: var(--accent); }
+
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 48px 5vw 24px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 36px;
+      align-items: end;
+    }
+
+    .hero-cover {
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .hero-cover img {
+      width: 100%;
+      height: min(72vh, 720px);
+      object-fit: cover;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.4rem, 5vw, 4.6rem);
+      line-height: 1.05;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .summary {
+      margin: 18px 0 0;
+      color: #d8d3c8;
+      max-width: 60ch;
+    }
+
+    .meta-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .meta-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .meta-item strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .sections {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 24px 5vw 70px;
+    }
+
+    .section {
+      padding: 54px 0 12px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding-top: 18px;
+      margin-bottom: 26px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head .num {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 500;
+    }
+
+    .prose {
+      max-width: 820px;
+      color: #d8d3c8;
+    }
+
+    .prose p { margin: 0 0 16px; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .gallery-item {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      cursor: zoom-in;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(200,169,106,.55);
+    }
+
+    .gallery-item.wide {
+      grid-column: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .gallery-item.wide img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .gallery-item figcaption {
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .card {
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 22px;
+      padding-right: 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 24px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: 7px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(200,169,106,.15);
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .credits-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 28px;
+      margin-top: 22px;
+    }
+
+    .credit-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .credit-row span { color: var(--muted); }
+
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 34px 5vw 60px;
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    footer p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0,0,0,.93);
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .lightbox-caption {
+      position: absolute;
+      bottom: 22px;
+      right: 50%;
+      transform: translateX(50%);
+      color: #fff;
+      font-size: 13px;
+      opacity: .8;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      inset-inline-end: 22px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 50%;
+      background: transparent;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 28px;
+      }
+
+      .hero-cover img { height: 48vh; }
+
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+
+      .credits-list { grid-template-columns: 1fr; }
+
+      footer { flex-direction: column; }
+    }
+
+    @media (max-width: 620px) {
+      .site-nav { display: none; }
+
+      .meta-grid { grid-template-columns: 1fr; }
+
+      .gallery { grid-template-columns: 1fr; }
+
+      .gallery-item.wide { grid-column: span 1; }
+
+      .gallery-item.wide img { aspect-ratio: 4 / 3; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#project"></a>
+    <nav class="site-nav"></nav>
+  </header>
+
+  <main id="app"></main>
+
+  <footer id="contact"></footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Close">×</button>
+    <img src="" alt="" />
+    <div class="lightbox-caption"></div>
+  </div>
+
+  <script>
+    /* =========================================================
+       عدّل من هنا فقط
+       ========================================================= */
+    const CONFIG = {
+      site: {
+        name: "اسمك هنا",
+        role: "Scenography & Production Design",
+        email: "you@example.com",
+        social: [
+          { label: "Behance", url: "https://behance.net/" },
+          { label: "Instagram", url: "https://instagram.com/" },
+          { label: "ArtStation", url: "https://artstation.com/" }
+        ]
+      },
+
+      project: {
+        title: "Bridge to Terabithia",
+        subtitle: "مشروع تخرج — سينوغرافيا وبناء عالم",
+        year: "2026",
+        category: "Scenography / World Building / Visual Storytelling",
+        cover: "https://picsum.photos/seed/terabithia-cover/1600/1100",
+        summary:
+          "مشروع تخرج يترجم العالم الخيالي للرواية إلى لغة بصرية متكاملة: بناء عالم، تصميم مواقع وديكورات، تطوير شخصيات، نمذجة ثلاثية الأبعاد، وتصور بصري نهائي.",
+        meta: [
+          { label: "الدور", value: "Scenographer / Production Designer" },
+          { label: "النوع", value: "Graduation Project" },
+          { label: "السنة", value: "2026" },
+          { label: "الأدوات", value: "Blender, Photoshop, Procreate" }
+        ]
+      },
+
+      sections: [
+        {
+          id: "overview",
+          title: "نظرة عامة",
+          type: "text",
+          content: `
+            <p>اكتب هنا فكرة المشروع بشكل مختصر: إيه العالم اللي بتبنيه؟ إيه القصة؟ وإيه العلاقة بين العالم الواقعي والعالم المتخيل؟</p>
+            <p>استخدم الجزء ده لتحديد الـ Concept الأساسي واللغة البصرية العامة للمشروع.</p>
+          `
+        },
+
+        {
+          id: "research",
+          title: "البحث والتحليل",
+          type: "cards",
+          items: [
+            {
+              title: "تحليل النص",
+              text: "استخراج الموضوعات الرئيسية والصراعات والانتقالات بين العالمين.",
+              image: "https://picsum.photos/seed/research-1/900/700"
+            },
+            {
+              title: "Mood Board",
+              text: "مراجع بصرية للألوان، المواد، الإضاءة، العمارة، والطبيعة.",
+              image: "https://picsum.photos/seed/research-2/900/700"
+            },
+            {
+              title: "اللغة البصرية",
+              text: "تحديد مفردات الشكل واللون والملمس الخاصة بالعالم.",
+              image: "https://picsum.photos/seed/research-3/900/700"
+            }
+          ]
+        },
+
+        {
+          id: "world",
+          title: "بناء العالم",
+          type: "text-gallery",
+          content: `
+            <p>اكتب هنا وصف العالم: الجغرافيا، المناخ، العمارة، الثقافة، وقواعد الانتقال بين الواقع والخيال.</p>
+            <p>ممكن تستخدم الصور الجانبية أو تحت لإظهار تطور الفكرة البصرية.</p>
+          `,
+          images: [
+            { src: "https://picsum.photos/seed/world-1/1400/900", caption: "World Concept 01" },
+            { src: "https://picsum.photos/seed/world-2/900/700", caption: "Environment Study" },
+            { src: "https://picsum.photos/seed/world-3/900/700", caption: "Material & Light" },
+            { src: "https://picsum.photos/seed/world-4/900/700", caption: "Spatial Layout" }
+          ]
+        },
+
+        {
+          id: "characters",
+          title: "تطوير الشخصيات",
+          type: "cards",
+          items: [
+            {
+              title: "الشخصية الرئيسية",
+              text: "وصف بصري مختصر: الملابس، الألوان، الأدوات، وعلاقتها بالفراغ.",
+              image: "https://picsum.photos/seed/char-1/900/700"
+            },
+            {
+              title: "الشخصية الثانية",
+              text: "تطور الشخصية بصريًا خلال القصة.",
+              image: "https://picsum.photos/seed/char-2/900/700"
+            },
+            {
+              title: "الشخصيات الثانوية",
+              text: "دور كل شخصية في السرد البصري.",
+              image: "https://picsum.photos/seed/char-3/900/700"
+            }
+          ]
+        },
+
+        {
+          id: "locations",
+          title: "تصميم المواقع",
+          type: "gallery",
+          images: [
+            { src: "https://picsum.photos/seed/loc-1/1400/900", caption: "Location 01 — Real World" },
+            { src: "https://picsum.photos/seed/loc-2/900/700", caption: "Location 02 — Transition" },
+            { src: "https://picsum.photos/seed/loc-3/900/700", caption: "Location 03 — Terabithia" },
+            { src: "https://picsum.photos/seed/loc-4/900/700", caption: "Location 04 — Interior" }
+          ]
+        },
+
+        {
+          id: "set-design",
+          title: "تصميم الديكور",
+          type: "gallery",
+          images: [
+            { src: "https://picsum.photos/seed/set-1/1400/900", caption: "Set Design 01" },
+            { src: "https://picsum.photos/seed/set-2/900/700", caption: "Set Design 02" },
+            { src: "https://picsum.photos/seed/set-3/900/700", caption: "Set Design 03" }
+          ]
+        },
+
+        {
+          id: "3d",
+          title: "النمذجة ثلاثية الأبعاد",
+          type: "gallery",
+          images: [
+            { src: "https://picsum.photos/seed/3d-1/1400/900", caption: "3D Blocking" },
+            { src: "https://picsum.photos/seed/3d-2/900/700", caption: "Modeling Details" },
+            { src: "https://picsum.photos/seed/3d-3/900/700", caption: "Texturing" }
+          ]
+        },
+
+        {
+          id: "visualization",
+          title: "التصور البصري",
+          type: "gallery",
+          images: [
+            { src: "https://picsum.photos/seed/vis-1/1400/900", caption: "Final Render 01" },
+            { src: "https://picsum.photos/seed/vis-2/900/700", caption: "Final Render 02" },
+            { src: "https://picsum.photos/seed/vis-3/900/700", caption: "Final Render 03" },
+            { src: "https://picsum.photos/seed/vis-4/900/700", caption: "Final Render 04" }
+          ]
+        },
+
+        {
+          id: "process",
+          title: "مراحل العمل",
+          type: "timeline",
+          items: [
+            { title: "01 — Research", text: "تحليل النص وجمع المراجع البصرية." },
+            { title: "02 — Concept", text: "تحديد الفكرة واللغة البصرية." },
+            { title: "03 — Design", text: "تصميم المواقع والديكورات والشخصيات." },
+            { title: "04 — 3D", text: "النمذجة والإضاءة والتصور النهائي." }
+          ]
+        },
+
+        {
+          id: "credits",
+          title: "Credits",
+          type: "list",
+          items: [
+            { label: "Concept & Design", value: "اسمك" },
+            { label: "3D & Visualization", value: "اسمك" },
+            { label: "Supervision", value: "اسم المشرف" },
+            { label: "Year", value: "2026" }
+          ]
+        }
+      ]
+    };
+
+    /* =========================================================
+       من هنا لتحت مش محتاج تعدل غالبًا
+       ========================================================= */
+
+    const app = document.getElementById("app");
+    const footer = document.getElementById("contact");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = lightbox.querySelector("img");
+    const lightboxCaption = lightbox.querySelector(".lightbox-caption");
+
+    function renderHeader() {
+      const brand = document.querySelector(".brand");
+      brand.innerHTML = `
+        <strong>${CONFIG.site.name}</strong>
+        <span>${CONFIG.site.role}</span>
+      `;
+
+      const nav = document.querySelector(".site-nav");
+      nav.innerHTML = `
+        <a href="#project">المشروع</a>
+        ${CONFIG.sections.slice(0, 5).map(s => `<a href="#${s.id}">${s.title}</a>`).join("")}
+        <a href="#contact">تواصل</a>
+      `;
+    }
+
+    function renderGallery(images) {
+      if (!images || !images.length) return "";
+
+      return `
+        <div class="gallery">
+          ${images.map((img, i) => `
+            <figure class="gallery-item ${i === 0 ? "wide" : ""}"
+                    data-lightbox="${img.src}"
+                    data-caption="${img.caption || ""}">
+              <img src="${img.src}" alt="${img.caption || ""}" loading="lazy" />
+              <figcaption>${img.caption || ""}</figcaption>
+            </figure>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderCard(item) {
+      return `
+        <article class="card">
+          ${item.image ? `<img src="${item.image}" alt="${item.title}" loading="lazy" />` : ""}
+          <h3>${item.title}</h3>
+          <p>${item.text || ""}</p>
+        </article>
+      `;
+    }
+
+    function renderSection(section, index) {
+      let body = "";
+
+      if (section.type === "text") {
+        body = `<div class="prose">${section.content}</div>`;
+      }
+
+      if (section.type === "gallery") {
+        body = renderGallery(section.images);
+      }
+
+      if (section.type === "text-gallery") {
+        body = `
+          <div class="prose">${section.content}</div>
+          ${renderGallery(section.images)}
+        `;
+      }
+
+      if (section.type === "cards") {
+        body = `<div class="cards">${section.items.map(renderCard).join("")}</div>`;
+      }
+
+      if (section.type === "timeline") {
+        body = `
+          <div class="timeline">
+            ${section.items.map(item => `
+              <div class="timeline-item">
+                <h3>${item.title}</h3>
+                <p>${item.text}</p>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      if (section.type === "list") {
+        body = `
+          <div class="credits-list">
+            ${section.items.map(item => `
+              <div class="credit-row">
+                <span>${item.label}</span>
+                <strong>${item.value}</strong>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <section class="section" id="${section.id}">
+          <div class="section-head">
+            <span class="num">${String(index + 1).padStart(2, "0")}</span>
+            <h2>${section.title}</h2>
+          </div>
+          ${body}
+        </section>
+      `;
+    }
+
+    function renderProject() {
+      const p = CONFIG.project;
+
+      app.innerHTML = `
+        <section class="hero" id="project">
+          <div class="hero-cover">
+            <img src="${p.cover}" alt="${p.title}" />
+          </div>
+
+          <div class="hero-content">
+            <p class="eyebrow">${p.category} · ${p.year}</p>
+            <h1>${p.title}</h1>
+            <p class="subtitle">${p.subtitle}</p>
+            <p class="summary">${p.summary}</p>
+
+            <div class="meta-grid">
+              ${p.meta.map(item => `
+                <div class="meta-item">
+                  <span>${item.label}</span>
+                  <strong>${item.value}</strong>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+
+        <div class="sections">
+          ${CONFIG.sections.map(renderSection).join("")}
+        </div>
+      `;
+    }
+
+    function renderFooter() {
+      footer.innerHTML = `
+        <div>
+          <strong>${CONFIG.site.name}</strong>
+          <p>${CONFIG.site.role}</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="mailto:${CONFIG.site.email}">${CONFIG.site.email}</a>
+          ${CONFIG.site.social.map(s => `
+            <a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImg.src = "";
+      lightboxCaption.textContent = "";
+    }
+
+    document.addEventListener("click", (e) => {
+      const item = e.target.closest("[data-lightbox]");
+
+      if (item) {
+        lightboxImg.src = item.dataset.lightbox;
+        lightboxCaption.textContent = item.dataset.caption || "";
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+        return;
+      }
+
+      if (
+        e.target === lightbox ||
+        e.target.classList.contains("lightbox-close")
+      ) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    renderHeader();
+    renderProject();
+    renderFooter();
+  </script>
+</body>
+</html>
