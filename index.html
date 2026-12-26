@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — Scenography</title>
+  <title>Mirna Atef — Interior Designer</title>
+  <meta name="description" content="Portfolio of Mirna Atef, Interior Designer — Alexandria, Egypt." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #0d0d0f;
-      --surface: #151518;
-      --surface-2: #1c1c21;
-      --text: #f5f2ea;
-      --muted: #a5a19a;
-      --accent: #c8a96a;
-      --line: rgba(255,255,255,.12);
-      --radius: 18px;
-      --max: 1200px;
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --ink: #1a1a1a;
+      --body: #4a4642;
+      --muted: #8b857e;
+      --accent: #a67c52;
+      --line: rgba(26, 26, 26, .12);
+      --max: 1180px;
     }
 
     * { box-sizing: border-box; }
@@ -29,14 +29,18 @@
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--text);
-      font-family: "Cairo", sans-serif;
+      color: var(--ink);
+      font-family: "Jost", sans-serif;
+      font-weight: 300;
       line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
 
     img { display: block; max-width: 100%; }
+
+    /* ---------- Header ---------- */
 
     .site-header {
       position: sticky;
@@ -46,308 +50,470 @@
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      padding: 16px 5vw;
-      background: rgba(13,13,15,.82);
+      padding: 14px 5vw;
+      background: rgba(250, 248, 245, .86);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
 
     .brand {
       display: flex;
-      flex-direction: column;
-      line-height: 1.2;
+      align-items: center;
+      gap: 10px;
     }
 
-    .brand strong {
-      font-family: "Playfair Display", serif;
-      font-size: 18px;
-      letter-spacing: .3px;
-    }
+    .brand img { height: 34px; width: auto; display: none; }
 
     .brand span {
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .8px;
-      text-transform: uppercase;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: .4px;
     }
 
-    .site-nav {
+    .nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      font-size: 13px;
+      gap: 22px;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
       color: var(--muted);
     }
 
-    .site-nav a:hover { color: var(--accent); }
+    .nav a { transition: color .25s ease; }
+    .nav a:hover { color: var(--ink); }
+
+    /* ---------- Hero ---------- */
 
     .hero {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 48px 5vw 24px;
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 36px;
-      align-items: end;
+      position: relative;
+      min-height: calc(100vh - 64px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 5vw 90px;
     }
 
-    .hero-cover {
-      overflow: hidden;
-      border-radius: var(--radius);
+    .photo-ring {
+      width: clamp(150px, 21vw, 200px);
+      height: clamp(150px, 21vw, 200px);
+      padding: 9px;
       border: 1px solid var(--line);
-      background: var(--surface);
+      border-radius: 50%;
+      animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) both;
     }
 
-    .hero-cover img {
+    .photo-ring img {
       width: 100%;
-      height: min(72vh, 720px);
+      height: 100%;
+      border-radius: 50%;
       object-fit: cover;
     }
 
-    .eyebrow {
-      margin: 0 0 12px;
-      color: var(--accent);
-      font-size: 12px;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-    }
-
     .hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+      letter-spacing: -.5px;
+      line-height: 1;
+      margin: 30px 0 10px;
+      animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) .12s both;
+    }
+
+    .hero .role {
       margin: 0;
-      font-family: "Playfair Display", serif;
-      font-size: clamp(2.4rem, 5vw, 4.6rem);
-      line-height: 1.05;
-      letter-spacing: -1px;
-    }
-
-    .subtitle {
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .summary {
-      margin: 18px 0 0;
-      color: #d8d3c8;
-      max-width: 60ch;
-    }
-
-    .meta-grid {
-      margin-top: 26px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px 20px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-    }
-
-    .meta-item span {
-      display: block;
-      color: var(--muted);
       font-size: 11px;
-      letter-spacing: .8px;
+      letter-spacing: 4.5px;
       text-transform: uppercase;
+      color: var(--muted);
+      animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) .22s both;
     }
 
-    .meta-item strong {
+    .scroll-cue {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-size: 9px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: fadeUp .9s ease .45s both;
+    }
+
+    .scroll-cue i {
       display: block;
-      margin-top: 2px;
-      font-size: 13px;
-      font-weight: 600;
+      width: 1px;
+      height: 38px;
+      background: linear-gradient(to bottom, var(--muted), transparent);
     }
 
-    .sections {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 24px 5vw 70px;
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: none; }
     }
+
+    /* ---------- Sections ---------- */
 
     .section {
-      padding: 54px 0 12px;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 90px 5vw;
+      scroll-margin-top: 80px;
     }
 
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      padding-top: 18px;
-      margin-bottom: 26px;
-      border-top: 1px solid var(--line);
-    }
+    .section-head { margin-bottom: 46px; }
 
-    .section-head .num {
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
       color: var(--accent);
-      font-size: 12px;
-      letter-spacing: 1px;
     }
 
     .section-head h2 {
       margin: 0;
-      font-family: "Playfair Display", serif;
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-family: "Cormorant Garamond", serif;
       font-weight: 500;
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      line-height: 1.1;
+      letter-spacing: -.3px;
     }
 
-    .prose {
-      max-width: 820px;
-      color: #d8d3c8;
-    }
+    /* ---------- About ---------- */
 
-    .prose p { margin: 0 0 16px; }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 22px;
-    }
-
-    .gallery-item {
-      margin: 0;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--surface);
-      cursor: zoom-in;
-      transition: transform .25s ease, border-color .25s ease;
-    }
-
-    .gallery-item:hover {
-      transform: translateY(-3px);
-      border-color: rgba(200,169,106,.55);
-    }
-
-    .gallery-item.wide {
-      grid-column: span 2;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-    }
-
-    .gallery-item.wide img {
-      aspect-ratio: 16 / 9;
-    }
-
-    .gallery-item figcaption {
-      padding: 10px 12px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 22px;
-    }
-
-    .card {
-      padding: 16px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-    }
-
-    .card img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
+    .about-body {
+      max-width: 740px;
       font-size: 17px;
+      line-height: 1.9;
+      color: var(--body);
     }
 
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .about-body p { margin: 0 0 20px; }
+    .about-body p:last-child { margin-bottom: 0; }
 
-    .timeline {
-      position: relative;
-      margin-top: 22px;
-      padding-right: 24px;
-      border-right: 1px solid var(--line);
-    }
+    /* ---------- Latest projects ---------- */
 
-    .timeline-item {
-      position: relative;
-      padding-bottom: 24px;
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      right: -30px;
-      top: 7px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(200,169,106,.15);
-    }
-
-    .timeline-item h3 {
-      margin: 0 0 6px;
-      font-size: 16px;
-    }
-
-    .timeline-item p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .credits-list {
+    .projects-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0 28px;
-      margin-top: 22px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 42px 26px;
     }
 
-    .credit-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 14px;
+    .project-card { display: block; }
+
+    .project-card .thumb {
+      overflow: hidden;
+      background: #eceae6;
+      border-radius: 3px;
     }
 
-    .credit-row span { color: var(--muted); }
+    .project-card .thumb img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform .9s cubic-bezier(.2,.7,.2,1);
+    }
 
-    footer {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 34px 5vw 60px;
-      display: flex;
-      justify-content: space-between;
-      gap: 28px;
+    .project-card:hover .thumb img { transform: scale(1.055); }
+
+    .project-card.wide { grid-column: span 2; }
+    .project-card.wide .thumb img { aspect-ratio: 16 / 9; }
+
+    .project-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-size: 25px;
+      margin: 16px 0 2px;
+      letter-spacing: -.2px;
+    }
+
+    .project-card .meta {
+      margin: 0;
+      font-size: 10.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------- Work by year ---------- */
+
+    .year-block {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 32px;
+      padding: 36px 0;
       border-top: 1px solid var(--line);
     }
 
-    footer p {
-      margin: 4px 0 0;
+    .year-block:first-of-type { border-top: 1px solid var(--line); }
+
+    .year-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 112px 1fr auto;
+      align-items: center;
+      gap: 22px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-row:first-child { padding-top: 0; }
+    .project-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .row-thumb {
+      overflow: hidden;
+      border-radius: 3px;
+      background: #eceae6;
+    }
+
+    .row-thumb img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform .8s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .project-row:hover .row-thumb img { transform: scale(1.07); }
+
+    .row-info strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .row-info em {
+      display: block;
+      font-style: normal;
+      font-size: 10.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
       color: var(--muted);
-      font-size: 13px;
+    }
+
+    .row-arrow {
+      color: var(--muted);
+      font-size: 16px;
+      transition: transform .3s ease, color .3s ease;
+    }
+
+    .project-row:hover .row-arrow {
+      color: var(--accent);
+      transform: translateX(-5px);
+    }
+
+    /* ---------- Project page ---------- */
+
+    .project-page {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 40px 5vw 90px;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      font-size: 10.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color .25s ease;
+    }
+
+    .back:hover { color: var(--ink); }
+
+    .project-cover {
+      overflow: hidden;
+      border-radius: 4px;
+      background: #eceae6;
+    }
+
+    .project-cover img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .project-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-size: clamp(2rem, 4.6vw, 3.5rem);
+      line-height: 1.05;
+      letter-spacing: -.5px;
+      margin: 36px 0 8px;
+    }
+
+    .project-sub {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .project-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 22px;
+      margin: 38px 0 0;
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .meta-item strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .project-body {
+      max-width: 760px;
+      margin-top: 38px;
+      font-size: 17px;
+      line-height: 1.9;
+      color: var(--body);
+    }
+
+    .project-body p { margin: 0 0 20px; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .gallery figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 3px;
+      background: #eceae6;
+      cursor: zoom-in;
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform .8s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .gallery figure:first-child { grid-column: span 2; }
+    .gallery figure:first-child img { aspect-ratio: 16 / 9; }
+
+    .gallery figure:hover img { transform: scale(1.04); }
+
+    .next {
+      display: block;
+      margin-top: 80px;
+      padding-top: 34px;
+      border-top: 1px solid var(--line);
+      text-align: right;
+    }
+
+    .next span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .next strong {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+      font-weight: 500;
+      transition: color .3s ease;
+    }
+
+    .next:hover strong { color: var(--accent); }
+
+    /* ---------- Footer ---------- */
+
+    footer {
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 80px;
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 56px 5vw;
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-name {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 26px;
+      font-weight: 500;
+    }
+
+    .footer-role {
+      margin: 4px 0 0;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 18px;
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
       color: var(--muted);
-      font-size: 13px;
     }
 
-    .footer-links a:hover { color: var(--accent); }
+    .footer-links a { transition: color .25s ease; }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ---------- Reveal animation ---------- */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Lightbox ---------- */
 
     .lightbox {
       position: fixed;
@@ -356,8 +522,8 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: rgba(0,0,0,.93);
+      padding: 30px;
+      background: rgba(15, 14, 13, .95);
     }
 
     .lightbox.open { display: flex; }
@@ -366,71 +532,86 @@
       max-width: 92vw;
       max-height: 82vh;
       object-fit: contain;
-      border-radius: 10px;
+      border-radius: 3px;
     }
 
     .lightbox-caption {
       position: absolute;
-      bottom: 22px;
-      right: 50%;
-      transform: translateX(50%);
-      color: #fff;
-      font-size: 13px;
-      opacity: .8;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .7);
     }
 
     .lightbox-close {
       position: absolute;
-      top: 18px;
-      inset-inline-end: 22px;
+      top: 20px;
+      right: 24px;
       width: 42px;
       height: 42px;
-      border: 1px solid rgba(255,255,255,.25);
+      border: 1px solid rgba(255, 255, 255, .25);
       border-radius: 50%;
       background: transparent;
       color: #fff;
       font-size: 22px;
+      line-height: 1;
       cursor: pointer;
     }
 
+    /* ---------- Responsive ---------- */
+
     @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 28px;
-      }
-
-      .hero-cover img { height: 48vh; }
-
-      .gallery { grid-template-columns: repeat(2, 1fr); }
-
-      .credits-list { grid-template-columns: 1fr; }
-
-      footer { flex-direction: column; }
+      .year-block { grid-template-columns: 1fr; gap: 18px; }
+      .year-num { font-size: 32px; }
     }
 
-    @media (max-width: 620px) {
-      .site-nav { display: none; }
-
-      .meta-grid { grid-template-columns: 1fr; }
-
+    @media (max-width: 640px) {
+      .nav { gap: 14px; font-size: 10px; letter-spacing: 1.2px; }
+      .section { padding: 64px 5vw; }
+      .projects-grid { grid-template-columns: 1fr; gap: 36px; }
+      .project-card.wide { grid-column: span 1; }
+      .project-card.wide .thumb img { aspect-ratio: 4 / 3; }
+      .project-row { grid-template-columns: 86px 1fr auto; gap: 14px; }
+      .row-info strong { font-size: 19px; }
       .gallery { grid-template-columns: 1fr; }
-
-      .gallery-item.wide { grid-column: span 1; }
-
-      .gallery-item.wide img { aspect-ratio: 4 / 3; }
+      .gallery figure:first-child { grid-column: span 1; }
+      .gallery figure:first-child img { aspect-ratio: 4 / 3; }
     }
   </style>
 </head>
 <body>
 
   <header class="site-header">
-    <a class="brand" href="#project"></a>
-    <nav class="site-nav"></nav>
+    <a class="brand" href="#/">
+      <img id="brandLogo" alt="Mirna Atef" />
+      <span id="brandText">Mirna Atef</span>
+    </a>
+    <nav class="nav">
+      <a href="#latest">Latest Projects</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <main id="app"></main>
 
-  <footer id="contact"></footer>
+  <footer id="contact">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-name">Mirna Atef</p>
+        <p class="footer-role">Interior Designer — Alexandria, Egypt</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:mirna@example.com">mirna@example.com</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://behance.net/" target="_blank" rel="noopener">Behance</a>
+      </div>
+    </div>
+  </footer>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox-close" type="button" aria-label="Close">×</button>
@@ -440,339 +621,432 @@
 
   <script>
     /* =========================================================
-       عدّل من هنا فقط
+       EDIT FROM HERE
        ========================================================= */
+
+    const img = (seed, w = 1400, h = 1000) =>
+      `https://picsum.photos/seed/${seed}/${w}/${h}`;
+
     const CONFIG = {
       site: {
-        name: "اسمك هنا",
-        role: "Scenography & Production Design",
-        email: "you@example.com",
-        social: [
-          { label: "Behance", url: "https://behance.net/" },
-          { label: "Instagram", url: "https://instagram.com/" },
-          { label: "ArtStation", url: "https://artstation.com/" }
-        ]
+        name: "Mirna Atef",
+        role: "Interior Designer",
+        logo: "", // put your logo path here e.g. "images/logo.svg"
+        photo: img("mirna-portrait", 700, 700),
       },
 
-      project: {
-        title: "Bridge to Terabithia",
-        subtitle: "مشروع تخرج — سينوغرافيا وبناء عالم",
-        year: "2026",
-        category: "Scenography / World Building / Visual Storytelling",
-        cover: "https://picsum.photos/seed/terabithia-cover/1600/1100",
-        summary:
-          "مشروع تخرج يترجم العالم الخيالي للرواية إلى لغة بصرية متكاملة: بناء عالم، تصميم مواقع وديكورات، تطوير شخصيات، نمذجة ثلاثية الأبعاد، وتصور بصري نهائي.",
-        meta: [
-          { label: "الدور", value: "Scenographer / Production Designer" },
-          { label: "النوع", value: "Graduation Project" },
-          { label: "السنة", value: "2026" },
-          { label: "الأدوات", value: "Blender, Photoshop, Procreate" }
-        ]
-      },
-
-      sections: [
-        {
-          id: "overview",
-          title: "نظرة عامة",
-          type: "text",
-          content: `
-            <p>اكتب هنا فكرة المشروع بشكل مختصر: إيه العالم اللي بتبنيه؟ إيه القصة؟ وإيه العلاقة بين العالم الواقعي والعالم المتخيل؟</p>
-            <p>استخدم الجزء ده لتحديد الـ Concept الأساسي واللغة البصرية العامة للمشروع.</p>
-          `
-        },
-
-        {
-          id: "research",
-          title: "البحث والتحليل",
-          type: "cards",
-          items: [
-            {
-              title: "تحليل النص",
-              text: "استخراج الموضوعات الرئيسية والصراعات والانتقالات بين العالمين.",
-              image: "https://picsum.photos/seed/research-1/900/700"
-            },
-            {
-              title: "Mood Board",
-              text: "مراجع بصرية للألوان، المواد، الإضاءة، العمارة، والطبيعة.",
-              image: "https://picsum.photos/seed/research-2/900/700"
-            },
-            {
-              title: "اللغة البصرية",
-              text: "تحديد مفردات الشكل واللون والملمس الخاصة بالعالم.",
-              image: "https://picsum.photos/seed/research-3/900/700"
-            }
-          ]
-        },
-
-        {
-          id: "world",
-          title: "بناء العالم",
-          type: "text-gallery",
-          content: `
-            <p>اكتب هنا وصف العالم: الجغرافيا، المناخ، العمارة، الثقافة، وقواعد الانتقال بين الواقع والخيال.</p>
-            <p>ممكن تستخدم الصور الجانبية أو تحت لإظهار تطور الفكرة البصرية.</p>
-          `,
-          images: [
-            { src: "https://picsum.photos/seed/world-1/1400/900", caption: "World Concept 01" },
-            { src: "https://picsum.photos/seed/world-2/900/700", caption: "Environment Study" },
-            { src: "https://picsum.photos/seed/world-3/900/700", caption: "Material & Light" },
-            { src: "https://picsum.photos/seed/world-4/900/700", caption: "Spatial Layout" }
-          ]
-        },
-
-        {
-          id: "characters",
-          title: "تطوير الشخصيات",
-          type: "cards",
-          items: [
-            {
-              title: "الشخصية الرئيسية",
-              text: "وصف بصري مختصر: الملابس، الألوان، الأدوات، وعلاقتها بالفراغ.",
-              image: "https://picsum.photos/seed/char-1/900/700"
-            },
-            {
-              title: "الشخصية الثانية",
-              text: "تطور الشخصية بصريًا خلال القصة.",
-              image: "https://picsum.photos/seed/char-2/900/700"
-            },
-            {
-              title: "الشخصيات الثانوية",
-              text: "دور كل شخصية في السرد البصري.",
-              image: "https://picsum.photos/seed/char-3/900/700"
-            }
-          ]
-        },
-
-        {
-          id: "locations",
-          title: "تصميم المواقع",
-          type: "gallery",
-          images: [
-            { src: "https://picsum.photos/seed/loc-1/1400/900", caption: "Location 01 — Real World" },
-            { src: "https://picsum.photos/seed/loc-2/900/700", caption: "Location 02 — Transition" },
-            { src: "https://picsum.photos/seed/loc-3/900/700", caption: "Location 03 — Terabithia" },
-            { src: "https://picsum.photos/seed/loc-4/900/700", caption: "Location 04 — Interior" }
-          ]
-        },
-
-        {
-          id: "set-design",
-          title: "تصميم الديكور",
-          type: "gallery",
-          images: [
-            { src: "https://picsum.photos/seed/set-1/1400/900", caption: "Set Design 01" },
-            { src: "https://picsum.photos/seed/set-2/900/700", caption: "Set Design 02" },
-            { src: "https://picsum.photos/seed/set-3/900/700", caption: "Set Design 03" }
-          ]
-        },
-
-        {
-          id: "3d",
-          title: "النمذجة ثلاثية الأبعاد",
-          type: "gallery",
-          images: [
-            { src: "https://picsum.photos/seed/3d-1/1400/900", caption: "3D Blocking" },
-            { src: "https://picsum.photos/seed/3d-2/900/700", caption: "Modeling Details" },
-            { src: "https://picsum.photos/seed/3d-3/900/700", caption: "Texturing" }
-          ]
-        },
-
-        {
-          id: "visualization",
-          title: "التصور البصري",
-          type: "gallery",
-          images: [
-            { src: "https://picsum.photos/seed/vis-1/1400/900", caption: "Final Render 01" },
-            { src: "https://picsum.photos/seed/vis-2/900/700", caption: "Final Render 02" },
-            { src: "https://picsum.photos/seed/vis-3/900/700", caption: "Final Render 03" },
-            { src: "https://picsum.photos/seed/vis-4/900/700", caption: "Final Render 04" }
-          ]
-        },
-
-        {
-          id: "process",
-          title: "مراحل العمل",
-          type: "timeline",
-          items: [
-            { title: "01 — Research", text: "تحليل النص وجمع المراجع البصرية." },
-            { title: "02 — Concept", text: "تحديد الفكرة واللغة البصرية." },
-            { title: "03 — Design", text: "تصميم المواقع والديكورات والشخصيات." },
-            { title: "04 — 3D", text: "النمذجة والإضاءة والتصور النهائي." }
-          ]
-        },
-
-        {
-          id: "credits",
-          title: "Credits",
-          type: "list",
-          items: [
-            { label: "Concept & Design", value: "اسمك" },
-            { label: "3D & Visualization", value: "اسمك" },
-            { label: "Supervision", value: "اسم المشرف" },
-            { label: "Year", value: "2026" }
-          ]
-        }
+      about: [
+        "My name is Mirna Atef George, an Interior Designer and a graduate of the Faculty of Fine Arts, Alexandria University, Department of Decoration, Interior Architecture Division.",
+        "I am passionate about creating functional, aesthetically pleasing, and innovative interior spaces that combine creativity, comfort, and practicality. I believe that good design goes beyond appearance; it is about creating meaningful experiences through thoughtful space planning, material selection, lighting, and attention to detail.",
+        "I am always eager to develop my skills, explore new design concepts, and transform creative ideas into inspiring spaces."
       ]
     };
 
+    const PROJECTS = [
+      {
+        slug: "serene-living",
+        title: "Serene Living",
+        year: 2026,
+        category: "Residential",
+        location: "Alexandria, Egypt",
+        area: "220 m²",
+        role: "Interior Design & Space Planning",
+        cover: img("mirna-serene-cover", 1600, 1100),
+        featured: true,
+        body: [
+          "Serene Living is a family apartment conceived as a quiet retreat from the city. The plan was reorganised to create a clear sequence of spaces — a generous living area, a soft dining zone and a private wing for the bedrooms — while keeping circulation short and daylight uninterrupted.",
+          "A restrained palette of warm plaster, pale oak and linen is carried through every room. Custom joinery hides storage behind flush panels, and a continuous lighting line ties the spaces together from morning to night."
+        ],
+        images: [
+          { src: img("mirna-serene-1", 1600, 1000), caption: "Living Area" },
+          { src: img("mirna-serene-2"), caption: "Dining Zone" },
+          { src: img("mirna-serene-3"), caption: "Master Bedroom" },
+          { src: img("mirna-serene-4"), caption: "Kitchen" },
+          { src: img("mirna-serene-5"), caption: "Details & Materials" }
+        ]
+      },
+      {
+        slug: "casa-lumen",
+        title: "Casa Lumen",
+        year: 2025,
+        category: "Residential",
+        location: "Cairo, Egypt",
+        area: "185 m²",
+        role: "Interior Design & Lighting",
+        cover: img("mirna-lumen-cover", 1600, 1100),
+        featured: true,
+        body: [
+          "Casa Lumen is built around a single idea: light as the main material. Existing openings were enlarged and re-framed so that the sun traces a slow path across the walls throughout the day.",
+          "Walls are finished in lime plaster that softens the light, while furniture stays low and quiet so the architecture can speak. The result is a warm, minimal home that changes character hour by hour."
+        ],
+        images: [
+          { src: img("mirna-lumen-1", 1600, 1000), caption: "Living Room" },
+          { src: img("mirna-lumen-2"), caption: "Window Nook" },
+          { src: img("mirna-lumen-3"), caption: "Bedroom" },
+          { src: img("mirna-lumen-4"), caption: "Bathroom" }
+        ]
+      },
+      {
+        slug: "cafe-noor",
+        title: "Café Noor",
+        year: 2025,
+        category: "Commercial",
+        location: "Alexandria, Egypt",
+        area: "140 m²",
+        role: "Interior Architecture & FF&E",
+        cover: img("mirna-noor-cover", 1600, 1100),
+        featured: true,
+        body: [
+          "A neighbourhood café designed for long conversations and short espresso stops. Terrazzo, oak and brushed steel are arranged around a central counter that anchors the room and keeps the barista visible from every seat.",
+          "Deep window benches bring daylight into the plan, and a run of pendant lights drops the ceiling to a comfortable, intimate scale for the evening."
+        ],
+        images: [
+          { src: img("mirna-noor-1", 1600, 1000), caption: "Main Counter" },
+          { src: img("mirna-noor-2"), caption: "Window Seating" },
+          { src: img("mirna-noor-3"), caption: "Bar Detail" },
+          { src: img("mirna-noor-4"), caption: "Evening Atmosphere" }
+        ]
+      },
+      {
+        slug: "the-atelier",
+        title: "The Atelier",
+        year: 2024,
+        category: "Workspace",
+        location: "Alexandria, Egypt",
+        area: "95 m²",
+        role: "Interior Design & Custom Furniture",
+        cover: img("mirna-atelier-cover", 1600, 1100),
+        featured: true,
+        body: [
+          "The Atelier is a working studio for a small creative practice. A flexible central table doubles as meeting space and model-making bench, surrounded by wall-height shelving that keeps materials visible and within reach.",
+          "The brief asked for a space that feels unfinished in the best way — honest materials, exposed services and a neutral envelope that lets the work in progress become the colour of the room."
+        ],
+        images: [
+          { src: img("mirna-atelier-1", 1600, 1000), caption: "Central Work Table" },
+          { src: img("mirna-atelier-2"), caption: "Material Shelving" },
+          { src: img("mirna-atelier-3"), caption: "Meeting Corner" },
+          { src: img("mirna-atelier-4"), caption: "Detail" }
+        ]
+      },
+      {
+        slug: "amber-suite",
+        title: "Amber Suite",
+        year: 2024,
+        category: "Hospitality",
+        location: "Cairo, Egypt",
+        area: "60 m²",
+        role: "Interior Design & Styling",
+        cover: img("mirna-amber-cover", 1600, 1100),
+        featured: true,
+        body: [
+          "A boutique hotel suite composed in warm, amber tones. A low platform bed sits against a full-height upholstered wall, with a reading nook carved out beside the window.",
+          "Materials were chosen for touch as much as for sight: brushed brass, bouclé and oiled walnut age gracefully with use. Lighting is layered into three scenes — morning, evening and night."
+        ],
+        images: [
+          { src: img("mirna-amber-1", 1600, 1000), caption: "Bedroom" },
+          { src: img("mirna-amber-2"), caption: "Reading Nook" },
+          { src: img("mirna-amber-3"), caption: "Bathroom" },
+          { src: img("mirna-amber-4"), caption: "Material Study" }
+        ]
+      },
+      {
+        slug: "terra-villa",
+        title: "Terra Villa",
+        year: 2023,
+        category: "Residential",
+        location: "North Coast, Egypt",
+        area: "340 m²",
+        role: "Interior Architecture",
+        cover: img("mirna-terra-cover", 1600, 1100),
+        featured: false,
+        body: [
+          "A coastal villa that opens entirely towards the sea. Interior and exterior share the same palette of sand, lime and rattan, so the threshold between the two almost disappears.",
+          "Deep thresholds and shaded terraces were designed as outdoor rooms, giving the family a place to gather without losing the breeze."
+        ],
+        images: [
+          { src: img("mirna-terra-1", 1600, 1000), caption: "Living Area" },
+          { src: img("mirna-terra-2"), caption: "Shaded Terrace" },
+          { src: img("mirna-terra-3"), caption: "Bedroom" },
+          { src: img("mirna-terra-4"), caption: "Threshold Detail" }
+        ]
+      },
+      {
+        slug: "studio-12",
+        title: "Studio 12",
+        year: 2023,
+        category: "Office",
+        location: "Alexandria, Egypt",
+        area: "120 m²",
+        role: "Space Planning & Interior Design",
+        cover: img("mirna-studio12-cover", 1600, 1100),
+        featured: false,
+        body: [
+          "A compact office designed for focus and collaboration in equal measure. Workstations sit along the daylight edge, while a glazed meeting room and a small pantry occupy the quieter core.",
+          "Acoustic panels are integrated into the joinery to keep noise in check without disturbing the clean lines of the plan."
+        ],
+        images: [
+          { src: img("mirna-studio12-1", 1600, 1000), caption: "Workstations" },
+          { src: img("mirna-studio12-2"), caption: "Meeting Room" },
+          { src: img("mirna-studio12-3"), caption: "Pantry" },
+          { src: img("mirna-studio12-4"), caption: "Joinery Detail" }
+        ]
+      },
+      {
+        slug: "bloom-boutique",
+        title: "Bloom Boutique",
+        year: 2026,
+        category: "Retail",
+        location: "Alexandria, Egypt",
+        area: "70 m²",
+        role: "Retail Design",
+        cover: img("mirna-bloom-cover", 1600, 1100),
+        featured: false,
+        body: [
+          "A small retail space organised around a sculptural display system. Curved plinths and hanging rails can be reconfigured for each collection, allowing the shop to change without a full refit.",
+          "A pale micro-cement floor and a single accent colour give the products room to stand out while keeping the space calm."
+        ],
+        images: [
+          { src: img("mirna-bloom-1", 1600, 1000), caption: "Display System" },
+          { src: img("mirna-bloom-2"), caption: "Fitting Area" },
+          { src: img("mirna-bloom-3"), caption: "Entrance" },
+          { src: img("mirna-bloom-4"), caption: "Detail" }
+        ]
+      },
+      {
+        slug: "nile-view-apartment",
+        title: "Nile View Apartment",
+        year: 2026,
+        category: "Residential",
+        location: "Cairo, Egypt",
+        area: "160 m²",
+        role: "Interior Design",
+        cover: img("mirna-nile-cover", 1600, 1100),
+        featured: false,
+        body: [
+          "An apartment that frames the river view. The living area is pushed to the edge of the plan and furnished low, so the water is visible from every seat.",
+          "Mirrors and pale surfaces bounce daylight deeper into the rooms, while dark timber accents anchor the palette."
+        ],
+        images: [
+          { src: img("mirna-nile-1", 1600, 1000), caption: "Living Area" },
+          { src: img("mirna-nile-2"), caption: "Dining" },
+          { src: img("mirna-nile-3"), caption: "Bedroom" },
+          { src: img("mirna-nile-4"), caption: "Detail" }
+        ]
+      }
+    ];
+
     /* =========================================================
-       من هنا لتحت مش محتاج تعدل غالبًا
+       DO NOT EDIT BELOW (usually)
        ========================================================= */
 
     const app = document.getElementById("app");
-    const footer = document.getElementById("contact");
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = lightbox.querySelector("img");
     const lightboxCaption = lightbox.querySelector(".lightbox-caption");
 
-    function renderHeader() {
-      const brand = document.querySelector(".brand");
-      brand.innerHTML = `
-        <strong>${CONFIG.site.name}</strong>
-        <span>${CONFIG.site.role}</span>
-      `;
+    let currentView = null;
 
-      const nav = document.querySelector(".site-nav");
-      nav.innerHTML = `
-        <a href="#project">المشروع</a>
-        ${CONFIG.sections.slice(0, 5).map(s => `<a href="#${s.id}">${s.title}</a>`).join("")}
-        <a href="#contact">تواصل</a>
-      `;
+    function applyBrand() {
+      const logo = document.getElementById("brandLogo");
+      const text = document.getElementById("brandText");
+      if (CONFIG.site.logo) {
+        logo.src = CONFIG.site.logo;
+        logo.style.display = "block";
+        text.style.display = "none";
+      } else {
+        text.textContent = CONFIG.site.name;
+      }
     }
 
-    function renderGallery(images) {
-      if (!images || !images.length) return "";
-
+    function sectionHead(eyebrow, title) {
       return `
-        <div class="gallery">
-          ${images.map((img, i) => `
-            <figure class="gallery-item ${i === 0 ? "wide" : ""}"
-                    data-lightbox="${img.src}"
-                    data-caption="${img.caption || ""}">
-              <img src="${img.src}" alt="${img.caption || ""}" loading="lazy" />
-              <figcaption>${img.caption || ""}</figcaption>
-            </figure>
-          `).join("")}
+        <div class="section-head">
+          <p class="eyebrow">${eyebrow}</p>
+          <h2>${title}</h2>
         </div>
       `;
     }
 
-    function renderCard(item) {
+    function projectCard(p, wide) {
       return `
-        <article class="card">
-          ${item.image ? `<img src="${item.image}" alt="${item.title}" loading="lazy" />` : ""}
-          <h3>${item.title}</h3>
-          <p>${item.text || ""}</p>
-        </article>
+        <a class="project-card reveal ${wide ? "wide" : ""}" href="#/project/${p.slug}">
+          <div class="thumb"><img src="${p.cover}" alt="${p.title}" loading="lazy" /></div>
+          <h3>${p.title}</h3>
+          <p class="meta">${p.category} · ${p.year}</p>
+        </a>
       `;
     }
 
-    function renderSection(section, index) {
-      let body = "";
-
-      if (section.type === "text") {
-        body = `<div class="prose">${section.content}</div>`;
-      }
-
-      if (section.type === "gallery") {
-        body = renderGallery(section.images);
-      }
-
-      if (section.type === "text-gallery") {
-        body = `
-          <div class="prose">${section.content}</div>
-          ${renderGallery(section.images)}
-        `;
-      }
-
-      if (section.type === "cards") {
-        body = `<div class="cards">${section.items.map(renderCard).join("")}</div>`;
-      }
-
-      if (section.type === "timeline") {
-        body = `
-          <div class="timeline">
-            ${section.items.map(item => `
-              <div class="timeline-item">
-                <h3>${item.title}</h3>
-                <p>${item.text}</p>
-              </div>
-            `).join("")}
-          </div>
-        `;
-      }
-
-      if (section.type === "list") {
-        body = `
-          <div class="credits-list">
-            ${section.items.map(item => `
-              <div class="credit-row">
-                <span>${item.label}</span>
-                <strong>${item.value}</strong>
-              </div>
-            `).join("")}
-          </div>
-        `;
-      }
-
+    function yearBlock(year) {
+      const list = PROJECTS.filter(p => p.year === year);
       return `
-        <section class="section" id="${section.id}">
-          <div class="section-head">
-            <span class="num">${String(index + 1).padStart(2, "0")}</span>
-            <h2>${section.title}</h2>
+        <div class="year-block reveal">
+          <div class="year-num">${year}</div>
+          <div class="year-list">
+            ${list.map(p => `
+              <a class="project-row" href="#/project/${p.slug}">
+                <span class="row-thumb"><img src="${p.cover}" alt="" loading="lazy" /></span>
+                <span class="row-info">
+                  <strong>${p.title}</strong>
+                  <em>${p.category}</em>
+                </span>
+                <span class="row-arrow">←</span>
+              </a>
+            `).join("")}
           </div>
-          ${body}
-        </section>
+        </div>
       `;
     }
 
-    function renderProject() {
-      const p = CONFIG.project;
+    function renderHome() {
+      const featured = PROJECTS.filter(p => p.featured).slice(0, 5);
+      const years = [...new Set(PROJECTS.map(p => p.year))].sort((a, b) => b - a);
 
       app.innerHTML = `
-        <section class="hero" id="project">
-          <div class="hero-cover">
+        <section class="hero">
+          <div class="photo-ring">
+            <img src="${CONFIG.site.photo}" alt="${CONFIG.site.name}" />
+          </div>
+          <h1>${CONFIG.site.name}</h1>
+          <p class="role">${CONFIG.site.role}</p>
+          <div class="scroll-cue"><i></i>Scroll</div>
+        </section>
+
+        <section class="section" id="about">
+          ${sectionHead("01 — About", "About Me")}
+          <div class="about-body">
+            ${CONFIG.about.map(p => `<p>${p}</p>`).join("")}
+          </div>
+        </section>
+
+        <section class="section" id="latest">
+          ${sectionHead("02 — Selected", "Latest Projects")}
+          <div class="projects-grid">
+            ${featured.map((p, i) => projectCard(p, i === featured.length - 1)).join("")}
+          </div>
+        </section>
+
+        <section class="section" id="work">
+          ${sectionHead("03 — Archive", "Work")}
+          ${years.map(yearBlock).join("")}
+        </section>
+      `;
+
+      observeReveals();
+    }
+
+    function renderProject(slug) {
+      const p = PROJECTS.find(x => x.slug === slug);
+      if (!p) { location.hash = "#/"; return; }
+
+      const index = PROJECTS.indexOf(p);
+      const next = PROJECTS[(index + 1) % PROJECTS.length];
+
+      app.innerHTML = `
+        <article class="project-page">
+          <a class="back" href="#/">← Back to all projects</a>
+
+          <div class="project-cover">
             <img src="${p.cover}" alt="${p.title}" />
           </div>
 
-          <div class="hero-content">
-            <p class="eyebrow">${p.category} · ${p.year}</p>
-            <h1>${p.title}</h1>
-            <p class="subtitle">${p.subtitle}</p>
-            <p class="summary">${p.summary}</p>
+          <h1 class="project-title">${p.title}</h1>
+          <p class="project-sub">${p.category} · ${p.year}</p>
 
-            <div class="meta-grid">
-              ${p.meta.map(item => `
-                <div class="meta-item">
-                  <span>${item.label}</span>
-                  <strong>${item.value}</strong>
-                </div>
-              `).join("")}
-            </div>
+          <div class="project-meta">
+            <div class="meta-item"><span>Year</span><strong>${p.year}</strong></div>
+            <div class="meta-item"><span>Category</span><strong>${p.category}</strong></div>
+            <div class="meta-item"><span>Location</span><strong>${p.location}</strong></div>
+            <div class="meta-item"><span>Area</span><strong>${p.area}</strong></div>
+            <div class="meta-item"><span>Role</span><strong>${p.role}</strong></div>
           </div>
-        </section>
 
-        <div class="sections">
-          ${CONFIG.sections.map(renderSection).join("")}
-        </div>
+          <div class="project-body">
+            ${p.body.map(t => `<p>${t}</p>`).join("")}
+          </div>
+
+          <div class="gallery">
+            ${p.images.map(im => `
+              <figure class="reveal" data-lightbox="${im.src}" data-caption="${im.caption || ""}">
+                <img src="${im.src}" alt="${im.caption || p.title}" loading="lazy" />
+              </figure>
+            `).join("")}
+          </div>
+
+          <a class="next" href="#/project/${next.slug}">
+            <span>Next Project</span>
+            <strong>${next.title}</strong>
+          </a>
+        </article>
       `;
+
+      observeReveals();
     }
 
-    function renderFooter() {
-      footer.innerHTML = `
-        <div>
-          <strong>${CONFIG.site.name}</strong>
-          <p>${CONFIG.site.role}</p>
-        </div>
+    function observeReveals() {
+      const els = document.querySelectorAll(".reveal");
 
-        <div class="footer-links">
-          <a href="mailto:${CONFIG.site.email}">${CONFIG.site.email}</a>
-          ${CONFIG.site.social.map(s => `
-            <a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>
-          `).join("")}
-        </div>
-      `;
+      if (!("IntersectionObserver" in window)) {
+        els.forEach(el => el.classList.add("in"));
+        return;
+      }
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05, rootMargin: "0px 0px -40px 0px" }
+      );
+
+      els.forEach(el => io.observe(el));
     }
+
+    function router() {
+      const hash = location.hash || "#/";
+
+      if (hash.startsWith("#/project/")) {
+        const slug = decodeURIComponent(hash.slice("#/project/".length));
+        if (!PROJECTS.some(p => p.slug === slug)) {
+          location.hash = "#/";
+          return;
+        }
+        renderProject(slug);
+        currentView = "project";
+        window.scrollTo({ top: 0, behavior: "instant" });
+        return;
+      }
+
+      const id = hash.replace(/^#\/?/, "");
+
+      if (currentView !== "home") {
+        renderHome();
+        currentView = "home";
+
+        if (id) {
+          setTimeout(() => {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 120);
+        } else {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+        return;
+      }
+
+      if (id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    /* Lightbox */
 
     function closeLightbox() {
       lightbox.classList.remove("open");
@@ -792,10 +1066,7 @@
         return;
       }
 
-      if (
-        e.target === lightbox ||
-        e.target.classList.contains("lightbox-close")
-      ) {
+      if (e.target === lightbox || e.target.classList.contains("lightbox-close")) {
         closeLightbox();
       }
     });
@@ -804,9 +1075,9 @@
       if (e.key === "Escape") closeLightbox();
     });
 
-    renderHeader();
-    renderProject();
-    renderFooter();
+    applyBrand();
+    router();
+    window.addEventListener("hashchange", router);
   </script>
 </body>
 </html>
