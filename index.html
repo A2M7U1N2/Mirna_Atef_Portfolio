@@ -624,15 +624,12 @@
        EDIT FROM HERE
        ========================================================= */
 
-    const img = (seed, w = 1400, h = 1000) =>
-      `https://picsum.photos/seed/${seed}/${w}/${h}`;
-
     const CONFIG = {
       site: {
         name: "Mirna Atef",
         role: "Interior Designer",
-        logo: "", // put your logo path here e.g. "images/logo.svg"
-        photo: img("mirna-portrait", 700, 700),
+        logo: "", // مثال: "https://your-domain.com/logo.svg" — لو فاضي يظهر الاسم
+        photo: "https://picsum.photos/seed/mirna-portrait/700/700",
       },
 
       about: [
@@ -651,18 +648,18 @@
         location: "Alexandria, Egypt",
         area: "220 m²",
         role: "Interior Design & Space Planning",
-        cover: img("mirna-serene-cover", 1600, 1100),
+        cover: "https://picsum.photos/seed/mirna-serene-cover/1600/1100",
         featured: true,
         body: [
           "Serene Living is a family apartment conceived as a quiet retreat from the city. The plan was reorganised to create a clear sequence of spaces — a generous living area, a soft dining zone and a private wing for the bedrooms — while keeping circulation short and daylight uninterrupted.",
           "A restrained palette of warm plaster, pale oak and linen is carried through every room. Custom joinery hides storage behind flush panels, and a continuous lighting line ties the spaces together from morning to night."
         ],
         images: [
-          { src: img("mirna-serene-1", 1600, 1000), caption: "Living Area" },
-          { src: img("mirna-serene-2"), caption: "Dining Zone" },
-          { src: img("mirna-serene-3"), caption: "Master Bedroom" },
-          { src: img("mirna-serene-4"), caption: "Kitchen" },
-          { src: img("mirna-serene-5"), caption: "Details & Materials" }
+          { src: "https://picsum.photos/seed/mirna-serene-1/1600/1000", caption: "Living Area" },
+          { src: "https://picsum.photos/seed/mirna-serene-2/1400/1000", caption: "Dining Zone" },
+          { src: "https://picsum.photos/seed/mirna-serene-3/1400/1000", caption: "Master Bedroom" },
+          { src: "https://picsum.photos/seed/mirna-serene-4/1400/1000", caption: "Kitchen" },
+          { src: "https://picsum.photos/seed/mirna-serene-5/1400/1000", caption: "Details & Materials" }
         ]
       },
       {
@@ -673,17 +670,17 @@
         location: "Cairo, Egypt",
         area: "185 m²",
         role: "Interior Design & Lighting",
-        cover: img("mirna-lumen-cover", 1600, 1100),
+        cover: "https://picsum.photos/seed/mirna-lumen-cover/1600/1100",
         featured: true,
         body: [
           "Casa Lumen is built around a single idea: light as the main material. Existing openings were enlarged and re-framed so that the sun traces a slow path across the walls throughout the day.",
           "Walls are finished in lime plaster that softens the light, while furniture stays low and quiet so the architecture can speak. The result is a warm, minimal home that changes character hour by hour."
         ],
         images: [
-          { src: img("mirna-lumen-1", 1600, 1000), caption: "Living Room" },
-          { src: img("mirna-lumen-2"), caption: "Window Nook" },
-          { src: img("mirna-lumen-3"), caption: "Bedroom" },
-          { src: img("mirna-lumen-4"), caption: "Bathroom" }
+          { src: "https://picsum.photos/seed/mirna-lumen-1/1600/1000", caption: "Living Room" },
+          { src: "https://picsum.photos/seed/mirna-lumen-2/1400/1000", caption: "Window Nook" },
+          { src: "https://picsum.photos/seed/mirna-lumen-3/1400/1000", caption: "Bedroom" },
+          { src: "https://picsum.photos/seed/mirna-lumen-4/1400/1000", caption: "Bathroom" }
         ]
       },
       {
@@ -694,17 +691,17 @@
         location: "Alexandria, Egypt",
         area: "140 m²",
         role: "Interior Architecture & FF&E",
-        cover: img("mirna-noor-cover", 1600, 1100),
+        cover: "https://picsum.photos/seed/mirna-noor-cover/1600/1100",
         featured: true,
         body: [
           "A neighbourhood café designed for long conversations and short espresso stops. Terrazzo, oak and brushed steel are arranged around a central counter that anchors the room and keeps the barista visible from every seat.",
           "Deep window benches bring daylight into the plan, and a run of pendant lights drops the ceiling to a comfortable, intimate scale for the evening."
         ],
         images: [
-          { src: img("mirna-noor-1", 1600, 1000), caption: "Main Counter" },
-          { src: img("mirna-noor-2"), caption: "Window Seating" },
-          { src: img("mirna-noor-3"), caption: "Bar Detail" },
-          { src: img("mirna-noor-4"), caption: "Evening Atmosphere" }
+          { src: "https://picsum.photos/seed/mirna-noor-1/1600/1000", caption: "Main Counter" },
+          { src: "https://picsum.photos/seed/mirna-noor-2/1400/1000", caption: "Window Seating" },
+          { src: "https://picsum.photos/seed/mirna-noor-3/1400/1000", caption: "Bar Detail" },
+          { src: "https://picsum.photos/seed/mirna-noor-4/1400/1000", caption: "Evening Atmosphere" }
         ]
       },
       {
@@ -715,17 +712,17 @@
         location: "Alexandria, Egypt",
         area: "95 m²",
         role: "Interior Design & Custom Furniture",
-        cover: img("mirna-atelier-cover", 1600, 1100),
+        cover: "https://picsum.photos/seed/mirna-atelier-cover/1600/1100",
         featured: true,
         body: [
           "The Atelier is a working studio for a small creative practice. A flexible central table doubles as meeting space and model-making bench, surrounded by wall-height shelving that keeps materials visible and within reach.",
           "The brief asked for a space that feels unfinished in the best way — honest materials, exposed services and a neutral envelope that lets the work in progress become the colour of the room."
         ],
         images: [
-          { src: img("mirna-atelier-1", 1600, 1000), caption: "Central Work Table" },
-          { src: img("mirna-atelier-2"), caption: "Material Shelving" },
-          { src: img("mirna-atelier-3"), caption: "Meeting Corner" },
-          { src: img("mirna-atelier-4"), caption: "Detail" }
+          { src: "https://picsum.photos/seed/mirna-atelier-1/1600/1000", caption: "Central Work Table" },
+          { src: "https://picsum.photos/seed/mirna-atelier-2/1400/1000", caption: "Material Shelving" },
+          { src: "https://picsum.photos/seed/mirna-atelier-3/1400/1000", caption: "Meeting Corner" },
+          { src: "https://picsum.photos/seed/mirna-atelier-4/1400/1000", caption: "Detail" }
         ]
       },
       {
@@ -736,17 +733,17 @@
         location: "Cairo, Egypt",
         area: "60 m²",
         role: "Interior Design & Styling",
-        cover: img("mirna-amber-cover", 1600, 1100),
+        cover: "https://picsum.photos/seed/mirna-amber-cover/1600/1100",
         featured: true,
         body: [
           "A boutique hotel suite composed in warm, amber tones. A low platform bed sits against a full-height upholstered wall, with a reading nook carved out beside the window.",
           "Materials were chosen for touch as much as for sight: brushed brass, bouclé and oiled walnut age gracefully with use. Lighting is layered into three scenes — morning, evening and night."
         ],
         images: [
-          { src: img("mirna-amber-1", 1600, 1000), caption: "Bedroom" },
-          { src: img("mirna-amber-2"), caption: "Reading Nook" },
-          { src: img("mirna-amber-3"), caption: "Bathroom" },
-          { src: img("mirna-amber-4"), caption: "Material Study" }
+          { src: "https://picsum.photos/seed/mirna-amber-1/1600/1000", caption: "Bedroom" },
+          { src: "https://picsum.photos/seed/mirna-amber-2/1400/1000", caption: "Reading Nook" },
+          { src: "https://picsum.photos/seed/mirna-amber-3/1400/1000", caption: "Bathroom" },
+          { src: "https://picsum.photos/seed/mirna-amber-4/1400/1000", caption: "Material Study" }
         ]
       },
       {
@@ -757,17 +754,17 @@
         location: "North Coast, Egypt",
         area: "340 m²",
         role: "Interior Architecture",
-        cover: img("mirna-terra-cover", 1600, 1100),
+        cover: "https://picsum.photos/seed/mirna-terra-cover/1600/1100",
         featured: false,
         body: [
           "A coastal villa that opens entirely towards the sea. Interior and exterior share the same palette of sand, lime and rattan, so the threshold between the two almost disappears.",
           "Deep thresholds and shaded terraces were designed as outdoor rooms, giving the family a place to gather without losing the breeze."
         ],
         images: [
-          { src: img("mirna-terra-1", 1600, 1000), caption: "Living Area" },
-          { src: img("mirna-terra-2"), caption: "Shaded Terrace" },
-          { src: img("mirna-terra-3"), caption: "Bedroom" },
-          { src: img("mirna-terra-4"), caption: "Threshold Detail" }
+          { src: "https://picsum.photos/seed/mirna-terra-1/1600/1000", caption: "Living Area" },
+          { src: "https://picsum.photos/seed/mirna-terra-2/1400/1000", caption: "Shaded Terrace" },
+          { src: "https://picsum.photos/seed/mirna-terra-3/1400/1000", caption: "Bedroom" },
+          { src: "https://picsum.photos/seed/mirna-terra-4/1400/1000", caption: "Threshold Detail" }
         ]
       },
       {
@@ -778,17 +775,17 @@
         location: "Alexandria, Egypt",
         area: "120 m²",
         role: "Space Planning & Interior Design",
-        cover: img("mirna-studio12-cover", 1600, 1100),
+        cover: "https://picsum.photos/seed/mirna-studio12-cover/1600/1100",
         featured: false,
         body: [
           "A compact office designed for focus and collaboration in equal measure. Workstations sit along the daylight edge, while a glazed meeting room and a small pantry occupy the quieter core.",
           "Acoustic panels are integrated into the joinery to keep noise in check without disturbing the clean lines of the plan."
         ],
         images: [
-          { src: img("mirna-studio12-1", 1600, 1000), caption: "Workstations" },
-          { src: img("mirna-studio12-2"), caption: "Meeting Room" },
-          { src: img("mirna-studio12-3"), caption: "Pantry" },
-          { src: img("mirna-studio12-4"), caption: "Joinery Detail" }
+          { src: "https://picsum.photos/seed/mirna-studio12-1/1600/1000", caption: "Workstations" },
+          { src: "https://picsum.photos/seed/mirna-studio12-2/1400/1000", caption: "Meeting Room" },
+          { src: "https://picsum.photos/seed/mirna-studio12-3/1400/1000", caption: "Pantry" },
+          { src: "https://picsum.photos/seed/mirna-studio12-4/1400/1000", caption: "Joinery Detail" }
         ]
       },
       {
@@ -799,17 +796,17 @@
         location: "Alexandria, Egypt",
         area: "70 m²",
         role: "Retail Design",
-        cover: img("mirna-bloom-cover", 1600, 1100),
+        cover: "https://picsum.photos/seed/mirna-bloom-cover/1600/1100",
         featured: false,
         body: [
           "A small retail space organised around a sculptural display system. Curved plinths and hanging rails can be reconfigured for each collection, allowing the shop to change without a full refit.",
           "A pale micro-cement floor and a single accent colour give the products room to stand out while keeping the space calm."
         ],
         images: [
-          { src: img("mirna-bloom-1", 1600, 1000), caption: "Display System" },
-          { src: img("mirna-bloom-2"), caption: "Fitting Area" },
-          { src: img("mirna-bloom-3"), caption: "Entrance" },
-          { src: img("mirna-bloom-4"), caption: "Detail" }
+          { src: "https://picsum.photos/seed/mirna-bloom-1/1600/1000", caption: "Display System" },
+          { src: "https://picsum.photos/seed/mirna-bloom-2/1400/1000", caption: "Fitting Area" },
+          { src: "https://picsum.photos/seed/mirna-bloom-3/1400/1000", caption: "Entrance" },
+          { src: "https://picsum.photos/seed/mirna-bloom-4/1400/1000", caption: "Detail" }
         ]
       },
       {
@@ -820,17 +817,17 @@
         location: "Cairo, Egypt",
         area: "160 m²",
         role: "Interior Design",
-        cover: img("mirna-nile-cover", 1600, 1100),
+        cover: "https://picsum.photos/seed/mirna-nile-cover/1600/1100",
         featured: false,
         body: [
           "An apartment that frames the river view. The living area is pushed to the edge of the plan and furnished low, so the water is visible from every seat.",
           "Mirrors and pale surfaces bounce daylight deeper into the rooms, while dark timber accents anchor the palette."
         ],
         images: [
-          { src: img("mirna-nile-1", 1600, 1000), caption: "Living Area" },
-          { src: img("mirna-nile-2"), caption: "Dining" },
-          { src: img("mirna-nile-3"), caption: "Bedroom" },
-          { src: img("mirna-nile-4"), caption: "Detail" }
+          { src: "https://picsum.photos/seed/mirna-nile-1/1600/1000", caption: "Living Area" },
+          { src: "https://picsum.photos/seed/mirna-nile-2/1400/1000", caption: "Dining" },
+          { src: "https://picsum.photos/seed/mirna-nile-3/1400/1000", caption: "Bedroom" },
+          { src: "https://picsum.photos/seed/mirna-nile-4/1400/1000", caption: "Detail" }
         ]
       }
     ];
