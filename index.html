@@ -24,6 +24,10 @@
 
     * { box-sizing: border-box; }
 
+    html, body {
+      overflow-x: hidden;
+    }
+
     html { scroll-behavior: smooth; }
 
     body {
@@ -43,6 +47,7 @@
     /* ---------- Header ---------- */
 
     .site-header {
+      position: -webkit-sticky;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -51,18 +56,28 @@
       justify-content: space-between;
       gap: 24px;
       padding: 14px 5vw;
-      background: rgba(250, 248, 245, .86);
+      background: rgba(250, 248, 245, .96);
+      -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand img { height: 34px; width: auto; display: none; }
+    .brand img {
+      height: 42px;
+      width: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      display: none;
+      flex-shrink: 0;
+    }
 
     .brand span {
       font-family: "Cormorant Garamond", serif;
@@ -89,12 +104,19 @@
     .hero {
       position: relative;
       min-height: calc(100vh - 64px);
+      min-height: calc(100svh - 64px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 40px 5vw 90px;
+      background-image:
+        linear-gradient(rgba(250, 248, 245, .92), rgba(250, 248, 245, .92)),
+        var(--logo-url, none);
+      background-size: cover, contain;
+      background-position: center, center;
+      background-repeat: no-repeat, no-repeat;
     }
 
     .photo-ring {
@@ -103,6 +125,7 @@
       padding: 9px;
       border: 1px solid var(--line);
       border-radius: 50%;
+      background: rgba(250, 248, 245, .8);
       animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) both;
     }
 
@@ -569,7 +592,34 @@
     }
 
     @media (max-width: 640px) {
-      .nav { gap: 14px; font-size: 10px; letter-spacing: 1.2px; }
+      .site-header {
+        padding: 10px 5vw;
+        gap: 10px;
+      }
+
+      .brand img {
+        height: 36px;
+        width: 36px;
+      }
+
+      .brand span {
+        font-size: 18px;
+      }
+
+      .nav {
+        width: 100%;
+        justify-content: center;
+        font-size: 10px;
+        letter-spacing: 1.2px;
+        gap: 14px;
+      }
+
+      .hero {
+        min-height: 75vh;
+        min-height: 75svh;
+        padding: 30px 5vw 70px;
+      }
+
       .section { padding: 64px 5vw; }
       .projects-grid { grid-template-columns: 1fr; gap: 36px; }
       .project-card.wide { grid-column: span 1; }
@@ -579,6 +629,13 @@
       .gallery { grid-template-columns: 1fr; }
       .gallery figure:first-child { grid-column: span 1; }
       .gallery figure:first-child img { aspect-ratio: 4 / 3; }
+    }
+
+    @media (max-width: 400px) {
+      .nav {
+        font-size: 9px;
+        gap: 10px;
+      }
     }
   </style>
 </head>
@@ -850,8 +907,13 @@
         logo.src = CONFIG.site.logo;
         logo.style.display = "block";
         text.style.display = "none";
+        document.documentElement.style.setProperty(
+          "--logo-url",
+          `url("${CONFIG.site.logo}")`
+        );
       } else {
         text.textContent = CONFIG.site.name;
+        document.documentElement.style.setProperty("--logo-url", "none");
       }
     }
 
@@ -1014,7 +1076,7 @@
         }
         renderProject(slug);
         currentView = "project";
-        window.scrollTo({ top: 0, behavior: "instant" });
+        window.scrollTo(0, 0);
         return;
       }
 
@@ -1030,7 +1092,7 @@
             if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
           }, 120);
         } else {
-          window.scrollTo({ top: 0, behavior: "instant" });
+          window.scrollTo(0, 0);
         }
         return;
       }
