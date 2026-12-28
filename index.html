@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mirna Atef — Interior Designer</title>
-  <meta name="description" content="Portfolio of Mirna Atef, Interior Designer — Alexandria, Egypt." />
+  <meta name="description" content="Portfolio of Mirna Atef, Interior Designer." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,11 +112,10 @@
       text-align: center;
       padding: 40px 5vw 90px;
       background-image:
-        linear-gradient(rgba(250, 248, 245, .92), rgba(250, 248, 245, .92)),
-        var(--logo-url, none);
-      background-size: cover, contain;
-      background-position: center, center;
-      background-repeat: no-repeat, no-repeat;
+        linear-gradient(rgba(250, 248, 245, .92), rgba(250, 248, 245, .92));
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
     .photo-ring {
@@ -650,7 +649,7 @@ body{font-weight:400;line-height:1.7}
 .nav a{position:relative;padding:8px 0}
 .nav a::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .nav a:hover::after,.nav a.active::after{transform:scaleX(1);transform-origin:left}
-.hero{isolation:isolate;min-height:calc(100svh - 78px);padding:80px 6vw 125px;overflow:hidden;background-image:linear-gradient(115deg,rgba(245,241,234,.97),rgba(245,241,234,.85)),var(--logo-url,none);background-size:cover,auto 85%;background-position:center,80% center}
+.hero{isolation:isolate;min-height:calc(100svh - 78px);padding:80px 6vw 125px;overflow:hidden;background-image:linear-gradient(115deg,rgba(245,241,234,.97),rgba(245,241,234,.85));background-size:cover;background-position:center}
 .hero::before{content:"";position:absolute;z-index:-1;width:min(70vw,850px);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);animation:orbitIn 1.8s var(--ease) both}
 .hero::after{content:"";position:absolute;z-index:-1;width:min(78vw,950px);aspect-ratio:1;border:1px solid rgba(149,107,73,.09);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:orbitIn 2s var(--ease) both}
 @keyframes orbitIn{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
@@ -721,6 +720,9 @@ footer{background:#eae2d6}
 @media(max-width:640px){.site-header{padding:10px 5vw}.brand img{width:34px;height:34px}.nav{gap:13px;letter-spacing:.6px}.hero{min-height:78svh;padding:60px 5vw 95px}.hero h1{font-size:clamp(3.6rem,13vw,6rem)}.hero::before{width:110vw}.hero::after{width:125vw}.section{padding:75px 5vw}.section-head h2{font-size:clamp(3.3rem,13vw,5rem)}.projects-grid{gap:48px}.project-card:nth-child(even){margin-top:0}.project-card.wide{width:100%}.project-card .thumb::after{display:none}.year-block{padding:35px 0}.project-row{grid-template-columns:75px 1fr auto;gap:14px}.project-page{padding:35px 5vw 75px}.project-title{margin-top:35px}.gallery{gap:12px;margin-top:45px}.footer-inner{padding:55px 5vw}.next{margin-top:65px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+@media(max-width:640px){.hero{background-position:center;background-size:cover;background-repeat:no-repeat}.hero{min-height:75svh}}
+.editor{max-width:900px;margin:40px auto;padding:24px;font:15px system-ui}.editor[hidden]{display:none}.editor label{display:grid;gap:6px;margin:12px 0}.editor input,.editor textarea,.editor select,.editor button{font:inherit;padding:10px;border:1px solid #b9aa98;border-radius:6px}.editor button{cursor:pointer;margin:5px;background:#ede4d7}.editor textarea{width:100%}.edit-toggle{position:fixed;bottom:16px;right:16px;z-index:80;padding:10px;border:1px solid #b9aa98;background:#fff;border-radius:6px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -744,10 +746,10 @@ footer{background:#eae2d6}
     <div class="footer-inner">
       <div>
         <p class="footer-name">Mirna Atef</p>
-        <p class="footer-role">Interior Designer — Alexandria, Egypt</p>
+        <p class="footer-role">Interior Designer</p>
       </div>
       <div class="footer-links">
-        <a href="mailto:mirna@example.com">mirna@example.com</a>
+        <a href="tel:+201029294774">+201029294774</a><a href="https://wa.me/201029294774" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://behance.net/" target="_blank" rel="noopener">Behance</a>
       </div>
@@ -774,7 +776,7 @@ footer{background:#eae2d6}
       },
 
       about: [
-        "My name is Mirna Atef George, an Interior Designer and a graduate of the Faculty of Fine Arts, Alexandria University, Department of Decoration, Interior Architecture Division.",
+        "My name is Mirna Atef George, an Interior Designer and a graduate of the Faculty of Fine Arts, Department of Decoration, Interior Architecture Division.",
         "I am passionate about creating functional, aesthetically pleasing, and innovative interior spaces that combine creativity, comfort, and practicality. I believe that good design goes beyond appearance; it is about creating meaningful experiences through thoughtful space planning, material selection, lighting, and attention to detail.",
         "I am always eager to develop my skills, explore new design concepts, and transform creative ideas into inspiring spaces."
       ]
@@ -786,8 +788,8 @@ footer{background:#eae2d6}
         title: "Serene Living",
         year: 2026,
         category: "Residential",
-        location: "Alexandria, Egypt",
-        area: "220 m²",
+        location: "Egypt",
+
         role: "Interior Design & Space Planning",
         cover: "https://picsum.photos/seed/mirna-serene-cover/1600/1100",
         featured: true,
@@ -809,7 +811,7 @@ footer{background:#eae2d6}
         year: 2025,
         category: "Residential",
         location: "Cairo, Egypt",
-        area: "185 m²",
+
         role: "Interior Design & Lighting",
         cover: "https://picsum.photos/seed/mirna-lumen-cover/1600/1100",
         featured: true,
@@ -829,8 +831,8 @@ footer{background:#eae2d6}
         title: "Café Noor",
         year: 2025,
         category: "Commercial",
-        location: "Alexandria, Egypt",
-        area: "140 m²",
+        location: "Egypt",
+
         role: "Interior Architecture & FF&E",
         cover: "https://picsum.photos/seed/mirna-noor-cover/1600/1100",
         featured: true,
@@ -850,8 +852,8 @@ footer{background:#eae2d6}
         title: "The Atelier",
         year: 2024,
         category: "Workspace",
-        location: "Alexandria, Egypt",
-        area: "95 m²",
+        location: "Egypt",
+
         role: "Interior Design & Custom Furniture",
         cover: "https://picsum.photos/seed/mirna-atelier-cover/1600/1100",
         featured: true,
@@ -872,7 +874,7 @@ footer{background:#eae2d6}
         year: 2024,
         category: "Hospitality",
         location: "Cairo, Egypt",
-        area: "60 m²",
+
         role: "Interior Design & Styling",
         cover: "https://picsum.photos/seed/mirna-amber-cover/1600/1100",
         featured: true,
@@ -893,7 +895,7 @@ footer{background:#eae2d6}
         year: 2023,
         category: "Residential",
         location: "North Coast, Egypt",
-        area: "340 m²",
+
         role: "Interior Architecture",
         cover: "https://picsum.photos/seed/mirna-terra-cover/1600/1100",
         featured: false,
@@ -913,8 +915,8 @@ footer{background:#eae2d6}
         title: "Studio 12",
         year: 2023,
         category: "Office",
-        location: "Alexandria, Egypt",
-        area: "120 m²",
+        location: "Egypt",
+
         role: "Space Planning & Interior Design",
         cover: "https://picsum.photos/seed/mirna-studio12-cover/1600/1100",
         featured: false,
@@ -934,8 +936,8 @@ footer{background:#eae2d6}
         title: "Bloom Boutique",
         year: 2026,
         category: "Retail",
-        location: "Alexandria, Egypt",
-        area: "70 m²",
+        location: "Egypt",
+
         role: "Retail Design",
         cover: "https://picsum.photos/seed/mirna-bloom-cover/1600/1100",
         featured: false,
@@ -956,7 +958,7 @@ footer{background:#eae2d6}
         year: 2026,
         category: "Residential",
         location: "Cairo, Egypt",
-        area: "160 m²",
+
         role: "Interior Design",
         cover: "https://picsum.photos/seed/mirna-nile-cover/1600/1100",
         featured: false,
@@ -991,13 +993,10 @@ footer{background:#eae2d6}
         logo.src = CONFIG.site.logo;
         logo.style.display = "block";
         text.textContent = CONFIG.site.name;
-        document.documentElement.style.setProperty(
-          "--logo-url",
-          `url("${CONFIG.site.logo}")`
-        );
+
       } else {
         text.textContent = CONFIG.site.name;
-        document.documentElement.style.setProperty("--logo-url", "none");
+
       }
     }
 
@@ -1100,7 +1099,7 @@ footer{background:#eae2d6}
             <div class="meta-item"><span>Year</span><strong>${p.year}</strong></div>
             <div class="meta-item"><span>Category</span><strong>${p.category}</strong></div>
             <div class="meta-item"><span>Location</span><strong>${p.location}</strong></div>
-            <div class="meta-item"><span>Area</span><strong>${p.area}</strong></div>
+
             <div class="meta-item"><span>Role</span><strong>${p.role}</strong></div>
           </div>
 
@@ -1232,5 +1231,10 @@ footer{background:#eae2d6}
     window.addEventListener("hashchange", router);
     window.addEventListener("scroll",()=>document.querySelector(".site-header").classList.toggle("scrolled",window.scrollY>30),{passive:true});
   </script>
-</body>
+<button class="edit-toggle" type="button">Manage projects</button>
+<section class="editor" hidden aria-label="Project manager"><h2>Manage projects / إدارة المشاريع</h2><p>اختر مشروعًا لتعديله أو أضف مشروعًا جديدًا. احفظ ثم صدّر نسخة الموقع للنشر.</p><select id="editList" aria-label="Projects"></select><button id="newProject">New project</button><button id="deleteProject">Delete</button><form id="editForm">
+<label>Title / اسم المشروع<input name="title" required></label><label>Category / التصنيف<input name="category"></label><label>Year / السنة<input name="year" type="number" value="2026" required></label><label>Location / المكان<input name="location"></label><label>Role / الدور<input name="role"></label><label>Cover URL / رابط صورة الغلاف<input name="cover" type="url"></label><label><input name="featured" type="checkbox"> Featured / مميز</label><label>Description / الوصف (فقرة في كل سطر)<textarea name="body" rows="5"></textarea></label><label>Gallery / الصور (رابط ثم | ثم وصف، كل صورة في سطر)<textarea name="images" rows="6"></textarea></label><button type="submit">Save / حفظ</button><button type="button" id="exportSite">Export updated HTML / تصدير الموقع</button><output id="editStatus"></output></form></section>
+<script>
+(()=>{const key='mirna-projects-v1', defaults=structuredClone(PROJECTS);let selected=0;try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved))PROJECTS.splice(0,PROJECTS.length,...saved)}catch(e){}const panel=document.querySelector('.editor'),list=document.getElementById('editList'),form=document.getElementById('editForm'),status=document.getElementById('editStatus');function persist(){try{localStorage.setItem(key,JSON.stringify(PROJECTS))}catch(e){status.textContent='تعذر الحفظ المحلي؛ استخدم صورًا بروابط خارجية.'}}function refresh(){list.replaceChildren(...PROJECTS.map((p,i)=>new Option(p.title,i)));selected=Math.min(selected,Math.max(0,PROJECTS.length-1));list.value=String(selected);const p=PROJECTS[selected]||{};for(const k of ['title','category','year','location','role','cover'])form.elements[k].value=p[k]||'';form.elements.featured.checked=!!p.featured;form.elements.body.value=(p.body||[]).join('\n');form.elements.images.value=(p.images||[]).map(x=>x.src+' | '+x.caption).join('\n');}function update(){currentView=null;router();}document.querySelector('.edit-toggle').onclick=()=>{panel.hidden=!panel.hidden;if(!panel.hidden){refresh();panel.scrollIntoView({behavior:'smooth'})}};list.onchange=()=>{selected=Number(list.value);refresh()};document.getElementById('newProject').onclick=()=>{PROJECTS.push({slug:'project-'+Date.now(),title:'New project',year:2026,category:'',location:'',role:'',cover:'',featured:true,body:[],images:[]});selected=PROJECTS.length-1;refresh();};document.getElementById('deleteProject').onclick=()=>{if(confirm('Delete this project?')){PROJECTS.splice(selected,1);refresh();persist();update();}};form.onsubmit=e=>{e.preventDefault();if(!PROJECTS[selected])return;const p=PROJECTS[selected];for(const k of ['title','category','location','role','cover'])p[k]=form.elements[k].value.trim();p.year=Number(form.elements.year.value);p.featured=form.elements.featured.checked;p.body=form.elements.body.value.split('\n').filter(Boolean);p.images=form.elements.images.value.split('\n').filter(Boolean).map(line=>{const [src,...caption]=line.split('|');return {src:src.trim(),caption:caption.join('|').trim()}});persist();refresh();update();status.textContent='تم الحفظ على هذا الجهاز.';};document.getElementById('exportSite').onclick=()=>{const doc=document.documentElement.cloneNode(true);const scripts=doc.querySelectorAll('script');const main=[...scripts].find(x=>x.textContent.includes('const PROJECTS ='));if(!main){status.textContent='تعذر التصدير';return;}main.textContent=main.textContent.replace(/const PROJECTS = [\s\S]*?;\s*(?=\/\* =)/,()=> 'const PROJECTS = '+JSON.stringify(PROJECTS,null,2)+';\n\n');const ed=doc.querySelector('.editor');if(ed)ed.hidden=true;const blob=new Blob(['<!DOCTYPE html>\n'+doc.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mirna-portfolio.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};if(JSON.stringify(PROJECTS)!==JSON.stringify(defaults))update();})();
+</script></body>
 </html>
